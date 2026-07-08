@@ -1,5 +1,14 @@
 // --- Configuration & State ---
-const PROMPTS = ["Cat", "Dog", "House", "Tree", "Car", "Sun", "Moon", "Computer", "Pizza", "Hamburger", "Apple", "Banana", "Fish", "Bird", "Airplane"];
+const PROMPTS = [
+    "りんご", "バナナ", "ぶどう", "スイカ", "いちご", "みかん", "メロン", "パイナップル",
+    "ねこ", "いぬ", "うさぎ", "ライオン", "ゾウ", "キリン", "パンダ", "ペンギン", "イルカ",
+    "くるま", "ひこうき", "でんしゃ", "ふね", "自転車", "バス", "ヘリコプター",
+    "家", "学校", "病院", "公園", "お城", "ビル", "テント",
+    "太陽", "月", "星", "雲", "雨", "雪", "虹",
+    "パソコン", "スマートフォン", "テレビ", "時計", "カメラ", "メガネ", "本",
+    "ピザ", "ハンバーガー", "お寿司", "ラーメン", "カレーライス", "ケーキ", "アイスクリーム",
+    "サッカー", "野球", "テニス", "バスケットボール", "水泳", "ギター", "ピアノ"
+];
 let peer = null;
 let conn = null;
 let isHost = false;
@@ -353,17 +362,26 @@ let lastY = 0;
 function resizeCanvas() {
     // Keep aspect ratio but fit container
     const container = canvas.parentElement;
-    canvas.width = container.clientWidth;
-    canvas.height = container.clientHeight;
+    const dpr = window.devicePixelRatio || 1;
+    
+    // Set actual size in memory (scaled to account for extra pixel density)
+    canvas.width = container.clientWidth * dpr;
+    canvas.height = container.clientHeight * dpr;
+    
+    // Normalize coordinate system to use css pixels
+    ctx.scale(dpr, dpr);
+
     // Redraw bg
     ctx.fillStyle = '#1e1e1e';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, container.clientWidth, container.clientHeight);
+    
+    // Reset properties after scale
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 }
 
 function getMousePos(evt) {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
 
     let clientX, clientY;
     if (evt.touches && evt.touches.length > 0) {
@@ -375,8 +393,8 @@ function getMousePos(evt) {
     }
 
     return {
-        x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY
+        x: clientX - rect.left,
+        y: clientY - rect.top
     };
 }
 
@@ -416,13 +434,14 @@ function draw(e) {
 
     localDraw(lastX, lastY, pos.x, pos.y, color, size);
     
+    const container = canvas.parentElement;
     // Send to peer
     sendData({
         type: 'draw',
-        x0: lastX / canvas.width, // send relative coords
-        y0: lastY / canvas.height,
-        x1: pos.x / canvas.width,
-        y1: pos.y / canvas.height,
+        x0: lastX / container.clientWidth, // send relative coords
+        y0: lastY / container.clientHeight,
+        x1: pos.x / container.clientWidth,
+        y1: pos.y / container.clientHeight,
         color: color,
         size: size
     });
@@ -446,12 +465,13 @@ function localDraw(x0, y0, x1, y1, color, size) {
 }
 
 function remoteDraw(x0, y0, x1, y1, color, size) {
-    // Convert relative back to absolute
+    const container = canvas.parentElement;
+    // Convert relative back to absolute CSS coordinates
     localDraw(
-        x0 * canvas.width, 
-        y0 * canvas.height, 
-        x1 * canvas.width, 
-        y1 * canvas.height, 
+        x0 * container.clientWidth, 
+        y0 * container.clientHeight, 
+        x1 * container.clientWidth, 
+        y1 * container.clientHeight, 
         color, 
         size
     );
@@ -464,8 +484,9 @@ function clearCanvasLocally() {
 }
 
 function clearCanvas() {
+    const container = canvas.parentElement;
     ctx.fillStyle = '#1e1e1e';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, container.clientWidth, container.clientHeight);
 }
 
 // Start
