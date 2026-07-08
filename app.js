@@ -1,13 +1,13 @@
 // --- Configuration & State ---
 const PROMPTS = [
-    "りんご", "バナナ", "ぶどう", "スイカ", "いちご", "みかん", "メロン", "パイナップル",
-    "ねこ", "いぬ", "うさぎ", "ライオン", "ゾウ", "キリン", "パンダ", "ペンギン", "イルカ",
-    "くるま", "ひこうき", "でんしゃ", "ふね", "自転車", "バス", "ヘリコプター",
-    "家", "学校", "病院", "公園", "お城", "ビル", "テント",
-    "太陽", "月", "星", "雲", "雨", "雪", "虹",
-    "パソコン", "スマートフォン", "テレビ", "時計", "カメラ", "メガネ", "本",
-    "ピザ", "ハンバーガー", "お寿司", "ラーメン", "カレーライス", "ケーキ", "アイスクリーム",
-    "サッカー", "野球", "テニス", "バスケットボール", "水泳", "ギター", "ピアノ"
+    "Apple", "Banana", "Grape", "Watermelon", "Strawberry", "Orange", "Melon", "Pineapple",
+    "Cat", "Dog", "Rabbit", "Lion", "Elephant", "Giraffe", "Panda", "Penguin", "Dolphin",
+    "Car", "Airplane", "Train", "Boat", "Bicycle", "Bus", "Helicopter",
+    "House", "School", "Hospital", "Park", "Castle", "Building", "Tent",
+    "Sun", "Moon", "Star", "Cloud", "Rain", "Snow", "Rainbow",
+    "Computer", "Smartphone", "Television", "Clock", "Camera", "Glasses", "Book",
+    "Pizza", "Hamburger", "Sushi", "Ramen", "Curry", "Cake", "Ice Cream",
+    "Soccer", "Baseball", "Tennis", "Basketball", "Swimming", "Guitar", "Piano"
 ];
 let peer = null;
 let conn = null;
