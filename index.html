@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Draw Battle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- PeerJS for WebRTC -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Connection Screen -->
+        <div id="lobby-screen" class="screen active">
+            <div class="glass-card">
+                <h1 class="gradient-text">P2P Draw Battle</h1>
+                <p>Host a game or join a friend to start drawing!</p>
+                
+                <div class="lobby-actions">
+                    <div class="host-section">
+                        <h2>Host Game</h2>
+                        <button id="btn-host" class="primary-btn">Create Room</button>
+                        <div id="my-id-container" class="hidden">
+                            <p>Share this ID with your friend:</p>
+                            <div class="id-box">
+                                <span id="my-id">...</span>
+                                <button id="btn-copy">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="join-section">
+                        <h2>Join Game</h2>
+                        <input type="text" id="join-id" placeholder="Enter Host ID">
+                        <button id="btn-join" class="secondary-btn">Join Room</button>
+                    </div>
+                </div>
+                <p id="connection-status"></p>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <header class="game-header glass-card">
+                <div class="game-info">
+                    <span id="role-display" class="badge">Role: Waiting...</span>
+                    <span id="score-display" class="badge score-badge">Host: 0 | Guest: 0</span>
+                </div>
+                <div id="prompt-display" class="prompt">Waiting for game to start...</div>
+                <div class="timer badge timer-badge"><span id="time-display">60</span>s</div>
+            </header>
+
+            <div class="game-content">
+                <!-- Canvas Area -->
+                <div class="canvas-container glass-card">
+                    <div class="toolbar" id="toolbar">
+                        <input type="color" id="color-picker" value="#ffffff">
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <button id="btn-clear" class="icon-btn">Clear</button>
+                        <button id="btn-start" class="primary-btn hidden">Start Game</button>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="drawing-board" width="800" height="600"></canvas>
+                        <div id="overlay" class="overlay hidden">
+                            <h2 id="overlay-text"></h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat & Guesses Area -->
+                <div class="chat-container glass-card">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message system">Welcome to P2P Draw Battle! Host can start the game.</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type a guess or message..." disabled>
+                        <button id="btn-send" class="primary-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
